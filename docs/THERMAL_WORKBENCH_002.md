@@ -44,3 +44,7 @@ Authoring JavaScript isolate executed all 65 core assertion rows; 65 passed. The
 ## Limitations / HOLD
 
 Water only, bounded property domain; no validated flooding, entrainment, sonic, wick-capillary, charge, detailed phase-change coefficients, mechanical or pressure-vessel models. No claimed physical fidelity or construction guidance. No joints, material degradation, manufacturing defects, fatigue, collapse, code compliance, detailed spatial multiphase flow, or experimental calibration. Actual physical design decisions require separately qualified professional engineering assessment and validation.
+
+## Published-head qualification additions
+
+The final candidate stabilizes the analytic zero-conductance limit with expm1 and an explicit z=0 limit, checked against the closed-form default, exact zero, and subnormal conductance in the authoring isolate. The Node qualification runner adds a near-zero conductance assertion. The optional CoolProp comparison now calls the actual embedded model and compares all 11 outputs at 13 temperatures, using a diagnostic 1.5% relative threshold. CoolProp and the source tables share IAPWS-based scientific foundations; this is an independent software implementation comparison, not independent physical data. The 65-row original authoring evidence is preserved; the complete revised head requires fresh qualification. Browser execution is intentionally marked NOT RUN until actual logs are obtained. The local container has Chromium but cannot resolve the GitHub host to acquire the exact published artifact.

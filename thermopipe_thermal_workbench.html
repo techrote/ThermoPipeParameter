@@ -133,7 +133,7 @@
     const T=h=>h<=low?h/C:h<=high?phaseTemp:(h-phaseEnergy)/C;
     // At the plateau initial fraction is defined as zero.
     let H=C*initial+(initial>phaseTemp?phaseEnergy:0),H0=H,ein=0,eout=0;
-    const exact=t=>phaseEnergy!==0?null:G===0?initial+power*t/C:ambient+(initial-ambient)*Math.exp(-G*t/C)+(power/G)*(-Math.expm1(-G*t/C));
+    const exact=t=>{if(phaseEnergy!==0)return null;const z=G*t/C,relax=z===0?1:-Math.expm1(-z)/z;return initial+(ambient-initial)*(-Math.expm1(-z))+(power*t/C)*relax;};
     const row=(t,loss)=>({t,temperature:T(H),analytic:exact(t),stored:H-H0,inputEnergy:ein,lossEnergy:eout,balance:ein-eout-(H-H0),loss,phaseFraction:phaseEnergy===0?null:Math.max(0,Math.min(1,(H-low)/phaseEnergy))});
     const rows=[row(0,G*(T(H)-ambient))];
     for(let i=1;i<=steps;i++){

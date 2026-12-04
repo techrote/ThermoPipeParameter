@@ -3,7 +3,10 @@ import { chromium, firefox } from 'playwright';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 const url=pathToFileURL(fileURLToPath(new URL('../thermopipe_thermal_workbench.html',import.meta.url))).href;
-for(const engine of [chromium,firefox]){
+const engines={chromium,firefox};
+const selected=process.env.BROWSER_ENGINE;
+if(selected&&!engines[selected])throw Error('Unknown BROWSER_ENGINE');
+for(const engine of selected?[engines[selected]]:[chromium,firefox]){
  const browser=await engine.launch({headless:true});
  try{
   const ctx=await browser.newContext({offline:true,acceptDownloads:true});
