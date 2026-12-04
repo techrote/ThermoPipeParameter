@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>ThermoPipeParameter | Thermal modelling workbench</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0b121b;color:#e7edf1;line-height:1.5}*{box-sizing:border-box}body{margin:0}main{max-width:1380px;margin:auto;padding:24px}header{border-bottom:1px solid #354552;padding-bottom:18px;margin-bottom:20px}h1{font-size:clamp(1.5rem,4vw,2.35rem);margin:0}h2{font-size:1.25rem;margin-top:0}h3{font-size:1rem}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#64d8cb}.warning{border-left:4px solid #f3be6b;padding:12px;background:#211e18;color:#f5dfb8}p{max-width:95ch}a{color:#81d8e0}nav{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}section{background:#111c28;border:1px solid #344554;border-radius:10px;padding:18px;margin:16px 0;min-width:0}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}fieldset{min-width:0;border:1px solid #3c4b58;border-radius:8px;padding:12px}legend{color:#8be1d7;font-weight:600}label{display:block;font-size:.82rem;color:#cbd7df;margin-bottom:8px}input,select,button{font:inherit;background:#192937;border:1px solid #516475;color:#f2f5f7;border-radius:5px;padding:7px;width:100%;margin-top:3px}button{width:auto;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #64d8cb;outline-offset:2px}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.actions label{margin:0}.actions input{max-width:250px}#status{min-height:2em;font-weight:600;color:#f3be6b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px}table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{text-align:left;padding:8px;border-bottom:1px solid #2c3b48;overflow-wrap:anywhere}th{color:#8be1d7}.scroll{overflow-x:auto}svg{display:block;width:100%;background:#0b121b;border:1px solid #2c3b48;border-radius:6px;margin-top:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#cbd7df}small,.sub{color:#a7bac9}footer{color:#a7bac9;padding:12px 0}
+</style></head><body><main><header><div class="eyebrow">Experimental scientific workbench · 002.1 · Draft/HOLD</div><h1>ThermoPipeParameter</h1><p>Water saturation properties, abstract thermal networks, numerical error and uncertainty exploration.</p><p class="warning"><strong>Educational only.</strong> No fabrication sizing, working-fluid charging, operating envelope, pressure-vessel approval or physical safety assurance. No physical experiments are authorized. Joint integrity, degradation, defects, fatigue, external-pressure collapse, fire and regulatory compliance are not assessed.</p><nav><a href="#propertyStudy">Properties</a><a href="#models">Models</a><a href="#uncertaintyStudy">Uncertainty</a><a href="#transientStudy">Transient</a><a href="#qualification">Qualification</a><a href="#ledger">Provenance</a></nav></header>
+<section><h2>Experiment configuration</h2><form id="analysisForm" novalidate><div id="fields"></div><div class="actions"><button type="submit">Run analysis</button><button type="button" id="reset">Reset</button><button type="button" id="save">Export configuration</button><button type="button" id="report">Export scientific JSON</button><button type="button" id="csv">Export transient CSV</button><label>Import configuration<input id="load" type="file" accept=".json,application/json"></label></div></form><p id="status" role="status" aria-live="polite"></p></section>
+<section id="propertyStudy"><h2>01 · Water properties</h2><p class="sub">Pure water at saturation, 20–100 °C. Rounded published table values; no extrapolation. Surface tension is a correlation, not a measurement. Source uncertainty is unquantified.</p><div class="scroll"><table id="properties"></table></div><svg id="propertyPlot" viewBox="0 0 640 250" role="img" aria-label="Selected water property versus temperature"></svg></section>
+<section id="models"><h2>02 · Reduced-order model comparison</h2><p class="sub">Abstract prescribed series resistances; latent-only energy accounting, not a real two-phase pipe prediction. The nonlinear response is illustrative, not an empirically calibrated correlation.</p><div class="scroll"><table id="steady"></table></div><svg id="sweepPlot" viewBox="0 0 640 250" role="img" aria-label="Linear and illustrative nonlinear thermal response"></svg><h3>Dimensionless friction study</h3><div class="scroll"><table id="friction"></table></div><p class="warning">Sonic, flooding, entrainment, capillary return, boiling/condensation coefficients, charge optimization and mechanical approval are unavailable. Positive internal gauge pressure and external-pressure loading are distinct; neither constitutes a strength assessment.</p></section>
+<section id="uncertaintyStudy"><h2>03 · Input uncertainty and local sensitivity</h2><p class="sub">Uniform marginals, explicit correlation, deterministic seed. Quantiles describe only the stipulated input distribution; they are not engineering confidence intervals. Model-form discrepancy appears separately in the steady-state study.</p><div class="scroll"><table id="uncertainty"></table></div><svg id="scatterPlot" viewBox="0 0 640 250" role="img" aria-label="Joint uncertainty samples"></svg></section>
+<section id="transientStudy"><h2>04 · Abstract transient laboratory</h2><p class="sub">Constant-capacitance lumped network with prescribed boundary conductance and optional idealized phase storage. Not a device startup or operation simulation.</p><div class="scroll"><table id="transient"></table></div><div class="grid"><svg id="transientPlot" viewBox="0 0 640 250" role="img" aria-label="Temperature evolution"></svg><svg id="energyPlot" viewBox="0 0 640 250" role="img" aria-label="Cumulative energy accounting"></svg></div></section>
+<section id="qualification"><h2>05 · Numerical benchmark catalogue</h2><button id="runTests">Run numerical assertions</button><p id="testStatus" role="status"></p><div class="scroll"><table id="testTable"></table></div></section>
+<section id="ledger"><h2>06 · Scientific equation and source ledger</h2><pre id="equationLedger"></pre><p id="sources"></p><p>The original suite remains a historical reference in the repository; its sizing advice is not part of this workbench. Professional engineering analysis and independent physical validation are necessary for actual engineering decisions.</p></section><footer>Self-contained offline HTML · no external runtime assets · computational checks only</footer></main>
+<script id="model">globalThis.ThermoCore=(function makeCore(){
+  'use strict';
+  const version='thermal-workbench-002.1';
+  const sources={
+    equilibrium:'https://www.nist.gov/system/files/documents/srd/NISTIR5078-Tab1.pdf',
+    transport:'https://handbook.ashrae.org/Handbooks/F25/SI/f25_ch01/f25_ch01_si.aspx',
+    surface:'https://iapws.org/technical-guidance/release/Surf-H2O',
+    backend:'https://coolprop.org/fluid_properties/fluids/Water.html'
+  };
+  // t °C, p MPa, rhoL, rhoV kg/m3, hfg kJ/kg, muL,muV µPa s,
+  // kL,kV mW/(m K), cpL,cpV kJ/(kg K).
+  const data=[
+    [20,.0023393,998.16,.017314,2453.5,1002,9.544,598,18.09,4.1851,1.9057],
+    [30,.0042470,995.61,.030415,2429.8,797.2,9.860,614.3,18.79,4.1803,1.9180],
+    [40,.0073849,992.18,.051242,2406.0,652.7,10.18,628.4,19.51,4.1788,1.9322],
+    [50,.012352,988.00,.083147,2381.9,546.5,10.52,640.6,20.26,4.1798,1.9482],
+    [60,.019946,983.16,.13043,2357.7,466.0,10.85,651.0,21.04,4.1829,1.9664],
+    [70,.031201,977.73,.19843,2333.0,403.5,11.19,659.7,21.86,4.1882,1.9873],
+    [80,.047414,971.77,.29367,2308.0,354.0,11.54,667.0,22.72,4.1956,2.0119],
+    [90,.070182,965.30,.42390,2282.5,314.2,11.89,672.8,23.62,4.2051,2.0415],
+    [100,.10142,958.35,.59817,2256.4,281.6,12.23,677.2,24.57,4.2166,2.0775]
+  ];
+  const holdout=[
+    [25,.0031699,997.00,.023075,2441.7,890.0,9.701,606.5,18.43,4.1822,1.9116],
+    [45,.0095950,990.17,.065565,2394.0,595.8,10.35,634.7,19.88,4.1790,1.9400],
+    [65,.025042,980.52,.16146,2345.4,432.9,11.02,655.6,21.45,4.1853,1.9764],
+    [85,.057867,968.59,.35388,2295.3,333.1,11.71,670.1,23.16,4.2001,2.0260]
+  ];
+  const specs=[
+    ['pressure','Saturation pressure (absolute)','Pa',1e6,true,'equilibrium'],
+    ['rhoL','Saturated liquid density','kg/m³',1,false,'equilibrium'],
+    ['rhoV','Saturated vapour density','kg/m³',1,true,'equilibrium'],
+    ['hfg','Latent heat','J/kg',1000,false,'equilibrium'],
+    ['muL','Liquid viscosity','Pa·s',1e-6,true,'transport'],
+    ['muV','Vapour viscosity','Pa·s',1e-6,true,'transport'],
+    ['kL','Liquid conductivity','W/(m·K)',.001,false,'transport'],
+    ['kV','Vapour conductivity','W/(m·K)',.001,false,'transport'],
+    ['cpL','Liquid specific heat','J/(kg·K)',1000,false,'transport'],
+    ['cpV','Vapour specific heat','J/(kg·K)',1000,false,'transport'],
+    ['sigma','Surface tension','N/m',1,false,'surface']
+  ];
+  function finite(x,name,min=-Infinity,max=Infinity){
+    if(typeof x!=='number'||!Number.isFinite(x)||x<min||x>max) throw Error(name+' must be finite and within ['+min+', '+max+']');
+    return x;
+  }
+  function positive(x,name,max=1e6){finite(x,name,0,max);if(x===0)throw Error(name+' must be positive');return x;}
+  function integer(x,name,min,max){finite(x,name,min,max);if(!Number.isInteger(x))throw Error(name+' must be an integer');return x;}
+  function fromRow(row){const out={temperatureC:row[0]};specs.slice(0,10).forEach((s,i)=>out[s[0]]=row[i+1]*s[3]);return out;}
+  function properties(t){
+    finite(t,'Water saturation temperature (°C)',20,100);
+    const i=Math.min(data.length-2,Math.floor((t-20)/10)),a=data[i],b=data[i+1],w=(t-a[0])/(b[0]-a[0]);
+    const out={temperatureC:t,temperatureK:t+273.15};
+    specs.slice(0,10).forEach((s,j)=>{
+      const x=a[j+1],y=b[j+1];out[s[0]]=(w===0?x:w===1?y:s[4]?Math.exp((1-w)*Math.log(x)+w*Math.log(y)):x+(y-x)*w)*s[3];
+    });
+    const tau=1-out.temperatureK/647.096;
+    out.sigma=.2358*tau**1.256*(1-.625*tau);
+    return out;
+  }
+  function interpolationAudit(){
+    const result={};
+    for(const s of specs.slice(0,10)){
+      const errors=holdout.map(row=>{const expected=fromRow(row)[s[0]],actual=properties(row[0])[s[0]];return {temperatureC:row[0],reference:expected,prediction:actual,relativeError:(actual-expected)/expected};});
+      result[s[0]]={maxAbsRelative:Math.max(...errors.map(x=>Math.abs(x.relativeError))),errors};
+    }
+    return result;
+  }
+  // Abstract series circuit; each resistance is a prescribed lumped parameter, not a geometry-derived coefficient.
+  function circuit({deltaT,rHot,rAxial,rCold,scale}){
+    finite(deltaT,'Temperature difference K',-200,200);
+    const R=positive(rHot,'Hot resistance')+positive(rAxial,'Axial resistance')+positive(rCold,'Cold resistance');
+    if(R<.001)throw Error('Combined resistance below educational model domain');
+    positive(scale,'Toy saturation scale',1000);
+    const G=1/R,q=G*deltaT,alternative=q/(1+Math.abs(deltaT)/scale);
+    return {R,G,q,alternative,disagreement:alternative-q,dropHot:q*rHot,dropAxial:q*rAxial,dropCold:q*rCold,balance:deltaT-q*R};
+  }
+  function latentBalance(q,t){
+    finite(q,'Signed abstract heat rate W',-1e6,1e6);
+    const hfg=properties(t).hfg,massRate=q/hfg;
+    return {signedHeatRate:q,latentHeat:hfg,massRate,energyResidual:q-massRate*hfg,returnMassRate:-massRate,netMassRate:0};
+  }
+  function friction(re){
+    finite(re,'Reynolds number',0,1e5);
+    if(re===0)return {status:'zero-flow',f:null,scaledLoss:0};
+    if(re<1)throw Error('Reynolds number below study domain');
+    if(re<=2000)return {status:'laminar',f:64/re,scaledLoss:64*re};
+    if(re<4000)return {status:'unavailable: transition',f:null,scaledLoss:null};
+    return {status:'smooth turbulent screening',f:.3164/re**.25,scaledLoss:.3164*re**1.75};
+  }
+  function pressureDifference(pInternal,pExternal){
+    finite(pInternal,'Internal absolute pressure Pa',0,1e8);finite(pExternal,'External absolute pressure Pa',0,1e8);
+    const gauge=pInternal-pExternal;return {gauge,loading:gauge>0?'positive internal gauge':gauge<0?'external-pressure loading':'equal pressures',assessment:'No mechanical assessment'};
+  }
+  function rng(seed){let s=integer(seed,'Seed',0,4294967295)>>>0;return ()=>{s=(s+0x6D2B79F5)>>>0;let z=s;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296;};}
+  function percentile(sorted,p){const n=(sorted.length-1)*p,i=Math.floor(n);return sorted[i]+(sorted[Math.min(i+1,sorted.length-1)]-sorted[i])*(n-i);}
+  // Uniform marginals with exact population Pearson rho via a mixture of common/anticommon and independent draws.
+  function uncertainty({g,deltaT,gHalf,tHalf,rho,seed,samples}){
+    positive(g,'Conductance',1e4);finite(deltaT,'Temperature difference',-200,200);finite(gHalf,'G half-width',0,g);
+    if(gHalf===g)throw Error('Conductance interval must stay positive');
+    finite(tHalf,'Temperature half-width',0,200);if(Math.abs(deltaT)+tHalf>200)throw Error('Temperature uncertainty exceeds model domain');
+    finite(rho,'Correlation',-1,1);integer(samples,'Sample count',100,10000);
+    const random=rng(seed),draws=[];let sx=0,sy=0,sxx=0,syy=0,sxy=0,sum=0;
+    for(let i=0;i<samples;i++){
+      const x=2*random()-1,shared=random()<Math.abs(rho),y=shared?(rho<0?-x:x):2*random()-1;
+      const G=g+gHalf*x,dT=deltaT+tHalf*y,q=G*dT;
+      draws.push({G,dT,q});sx+=x;sy+=y;sxx+=x*x;syy+=y*y;sxy+=x*y;sum+=q;
+    }
+    const ordered=draws.map(d=>d.q).sort((a,b)=>a-b);
+    const corners=[g-gHalf,g+gHalf].flatMap(G=>[deltaT-tHalf,deltaT+tHalf].map(t=>G*t));
+    const empirical=(samples*sxy-sx*sy)/Math.sqrt((samples*sxx-sx*sx)*(samples*syy-sy*sy));
+    return {nominal:g*deltaT,derivativeG:deltaT,derivativeDeltaT:g,min:Math.min(...corners),max:Math.max(...corners),mean:sum/samples,expectedMean:g*deltaT+rho*gHalf*tHalf/3,p05:percentile(ordered,.05),median:percentile(ordered,.5),p95:percentile(ordered,.95),empiricalCorrelation:gHalf===0||tHalf===0?null:empirical,draws};
+  }
+  function transient(input,stepsOverride){
+    const {C,G,initial,ambient,power,horizon,phaseEnergy,phaseTemp}=input;
+    finite(C,'Thermal capacitance J/K',.1,1e5);finite(G,'Boundary conductance W/K',0,1e4);
+    finite(initial,'Initial temperature °C',-100,200);finite(ambient,'Ambient temperature °C',-100,200);
+    finite(power,'Abstract input W',-1000,1000);finite(horizon,'Duration s',.01,1e5);
+    finite(phaseEnergy,'Abstract latent storage J',0,1e6);finite(phaseTemp,'Phase temperature °C',-100,200);
+    const steps=integer(stepsOverride??input.steps,'Steps',10,5000),dt=horizon/steps;
+    const low=C*phaseTemp,high=low+phaseEnergy;
+    const T=h=>h<=low?h/C:h<=high?phaseTemp:(h-phaseEnergy)/C;
+    // At the plateau initial fraction is defined as zero.
+    let H=C*initial+(initial>phaseTemp?phaseEnergy:0),H0=H,ein=0,eout=0;
+    const exact=t=>phaseEnergy!==0?null:G===0?initial+power*t/C:ambient+(initial-ambient)*Math.exp(-G*t/C)+(power/G)*(-Math.expm1(-G*t/C));
+    const row=(t,loss)=>({t,temperature:T(H),analytic:exact(t),stored:H-H0,inputEnergy:ein,lossEnergy:eout,balance:ein-eout-(H-H0),loss,phaseFraction:phaseEnergy===0?null:Math.max(0,Math.min(1,(H-low)/phaseEnergy))});
+    const rows=[row(0,G*(T(H)-ambient))];
+    for(let i=1;i<=steps;i++){
+      const rhs=H+dt*(power+G*ambient),k=dt*G;
+      if(rhs<=low+k*phaseTemp)H=rhs/(1+k/C);
+      else if(rhs<=high+k*phaseTemp)H=rhs-k*phaseTemp;
+      else H=(rhs+k*phaseEnergy/C)/(1+k/C);
+      if(!Number.isFinite(H)||T(H)<-100||T(H)>200)throw Error('Transient left abstract temperature domain [-100, 200] °C');
+      const loss=G*(T(H)-ambient);ein+=dt*power;eout+=dt*loss;rows.push(row(i*dt,loss));
+    }
+    const last=rows[rows.length-1];return {dt,rows,last,maxBalance:Math.max(...rows.map(x=>Math.abs(x.balance))),analyticError:last.analytic===null?null:Math.abs(last.temperature-last.analytic)};
+  }
+  const defaults={temperature:60,property:'pressure',deltaT:20,rHot:1,rAxial:2,rCold:1,scale:30,gHalf:.025,tHalf:4,rho:0,seed:2026,samples:2000,re:1000,C:120,G:2,initial:20,ambient:20,power:40,horizon:180,steps:180,phaseEnergy:0,phaseTemp:30};
+  function evaluate(config){
+    if(!config||typeof config!=='object'||Array.isArray(config))throw Error('Configuration must be an object');
+    const c={};for(const k of Object.keys(defaults)){if(!Object.prototype.hasOwnProperty.call(config,k))throw Error('Missing configuration field '+k);c[k]=config[k];}
+    if(Object.keys(config).some(k=>!(Object.prototype.hasOwnProperty.call(defaults,k))))throw Error('Unknown configuration field');
+    if(!specs.some(s=>s[0]===c.property))throw Error('Unknown property');
+    integer(c.steps,'Steps',10,2500);
+    const p=properties(c.temperature),network=circuit(c),u=uncertainty({...c,g:network.G}),t=transient(c),fine=transient(c,c.steps*2);
+    return {config:c,properties:p,network,latent:latentBalance(network.q,c.temperature),friction:friction(c.re),uncertainty:u,transient:t,refinementDelta:Math.abs(t.last.temperature-fine.last.temperature)};
+  }
+  function tests(){
+    const rows=[];function test(name,fn){try{if(fn()===false)throw Error('false');rows.push({name,pass:true});}catch(e){rows.push({name,pass:false,detail:e.message});}}
+    const close=(a,b,abs=1e-9)=>Math.abs(a-b)<=abs;const rejects=fn=>{try{fn();return false;}catch{return true;}};
+    const audit=interpolationAudit();
+    for(const s of specs.slice(0,10)){
+      test('All nine source knots: '+s[0],()=>data.every(row=>close(properties(row[0])[s[0]],fromRow(row)[s[0]],Math.max(1e-12,Math.abs(fromRow(row)[s[0]])*1e-13))));
+      test('Four withheld points < 1%: '+s[0],()=>audit[s[0]].maxAbsRelative<.01);
+      test('Continuity at 60 °C: '+s[0],()=>Math.abs(properties(60-1e-6)[s[0]]-properties(60+1e-6)[s[0]])/properties(60)[s[0]]<1e-6);
+    }
+    test('Kelvin conversion',()=>close(properties(20).temperatureK,293.15));
+    test('IAPWS surface tension 20 °C rounded reference',()=>close(properties(20).sigma,.07274,2e-5));
+    test('IAPWS surface tension 100 °C rounded reference',()=>close(properties(100).sigma,.05891,2e-5));
+    test('Saturation pressure strictly increasing',()=>data.every((x,i)=>!i||x[1]>data[i-1][1]));
+    test('Property outside low bound',()=>rejects(()=>properties(19.999)));
+    test('Property outside high bound',()=>rejects(()=>properties(100.001)));
+    test('Property NaN/Infinity/string refused',()=>[NaN,Infinity,'60'].every(x=>rejects(()=>properties(x))));
+    test('Series circuit exact benchmark',()=>{const a=circuit(defaults);return close(a.q,5)&&close(a.balance,0)&&close(a.dropHot+a.dropAxial+a.dropCold,20);});
+    test('Zero heat flow and negative sign',()=>circuit({...defaults,deltaT:0}).q===0&&circuit({...defaults,deltaT:-20}).q===-5);
+    test('Nonpositive thermal resistance refused',()=>rejects(()=>circuit({...defaults,rAxial:0})));
+    test('Latent energy and counterflow mass identity',()=>{const a=latentBalance(7,60);return close(a.energyResidual,0)&&a.massRate+a.returnMassRate===0;});
+    test('Zero latent flow',()=>latentBalance(0,60).massRate===0);
+    test('Zero flow avoids singular friction factor',()=>friction(0).scaledLoss===0&&friction(0).f===null);
+    test('Laminar analytical friction factor',()=>close(friction(1000).f,.064));
+    test('Transition refuses numerical friction factor',()=>friction(3000).f===null);
+    test('Turbulent range refusal',()=>rejects(()=>friction(100001)));
+    test('Absolute versus gauge loading signs',()=>pressureDifference(1,2).loading==='external-pressure loading'&&pressureDifference(2,1).gauge===1&&pressureDifference(1,1).gauge===0);
+    const u={...defaults,g:.25};
+    test('Seeded reproducibility',()=>JSON.stringify(uncertainty(u))===JSON.stringify(uncertainty(u)));
+    test('Independent seeds change sequence',()=>uncertainty(u).draws[0].q!==uncertainty({...u,seed:2027}).draws[0].q);
+    test('All draws within interval',()=>{const a=uncertainty(u);return a.draws.every(d=>d.q>=a.min&&d.q<=a.max);});
+    test('Quantile order',()=>{const a=uncertainty(u);return a.min<=a.p05&&a.p05<=a.median&&a.median<=a.p95&&a.p95<=a.max;});
+    test('Perfect positive/negative correlation',()=>close(uncertainty({...u,rho:1}).empiricalCorrelation,1,1e-12)&&close(uncertainty({...u,rho:-1}).empiricalCorrelation,-1,1e-12));
+    test('Correlated uniform mean matches analytical expectation within sampling tolerance',()=>{const a=uncertainty({...u,rho:.6,samples:10000});return close(a.mean,a.expectedMean,.06)&&close(a.empiricalCorrelation,.6,.04);});
+    test('Zero uncertainty exact degeneracy',()=>{const a=uncertainty({...u,gHalf:0,tHalf:0});return a.min===a.max&&a.p05===a.p95&&a.empiricalCorrelation===null;});
+    test('Out-of-domain uncertainty rejected',()=>rejects(()=>uncertainty({...u,gHalf:.25})));
+    test('Adiabatic analytical energy ramp',()=>{const a=transient({...defaults,G:0});return close(a.last.temperature,80,1e-8)&&a.maxBalance<1e-7;});
+    test('One-node analytical reference',()=>{const a=transient(defaults);return close(a.last.analytic,40-20*Math.exp(-3))&&a.analyticError<.1;});
+    test('First-order temporal refinement',()=>{const a=transient(defaults),b=transient(defaults,360);return b.analyticError<a.analyticError*.55;});
+    test('Transient energy balance',()=>transient(defaults).maxBalance<1e-7);
+    test('Phase plateau and phase-energy closure',()=>{const a=transient({...defaults,G:0,C:10,power:10,horizon:20,steps:20,phaseTemp:25,phaseEnergy:100});return a.rows[10].temperature===25&&close(a.rows[10].phaseFraction,.5)&&close(a.last.temperature,30)&&a.maxBalance<1e-8;});
+    test('Cooling through latent plateau',()=>{const a=transient({...defaults,G:0,C:10,initial:30,power:-10,horizon:20,steps:20,phaseTemp:25,phaseEnergy:100});return a.rows[10].temperature===25&&close(a.rows[10].phaseFraction,.5)&&close(a.last.temperature,20)&&a.maxBalance<1e-8;});
+    test('Zero-input equilibrium',()=>close(transient({...defaults,power:0}).last.temperature,20));
+    test('Invalid transient steps and temperature domain',()=>rejects(()=>transient({...defaults,steps:0}))&&rejects(()=>transient({...defaults,G:0,power:1000})));
+    test('Strict configuration round trip',()=>JSON.stringify(evaluate(JSON.parse(JSON.stringify(defaults))).config)===JSON.stringify(defaults));
+    test('Unknown field, null, nonfinite, wrong type refused',()=>[{...defaults,extra:1},{...defaults,C:null},{...defaults,deltaT:Infinity},{...defaults,temperature:'60'}].every(c=>rejects(()=>evaluate(c))));
+    return rows;
+  }
+  return {version,sources,defaults,specs,properties,interpolationAudit,circuit,latentBalance,friction,pressureDifference,uncertainty,transient,evaluate,tests};
+})();</script>
+<script>(function initUI(M){
+  'use strict';
+  const $=id=>document.getElementById(id),fmt=n=>n===null?'Unavailable':Number.isFinite(n)?Number(n.toPrecision(6)).toString():String(n);
+  const fields=[
+    ['Property study',[['temperature','Saturation temperature (°C)',20,100,.1],['property','Plot property']]],
+    ['Abstract steady-state circuit',[['deltaT','Signed temperature difference (K)',-200,200,.1],['rHot','Hot boundary resistance (K/W)',.001,1e6,.1],['rAxial','Axial resistance (K/W)',.001,1e6,.1],['rCold','Cold boundary resistance (K/W)',.001,1e6,.1],['scale','Toy saturation scale (K)',.001,1000,.1],['re','Dimensionless Reynolds number',0,100000,1]]],
+    ['Input uncertainty',[['gHalf','Conductance half-width (W/K)',0,1e4,.001],['tHalf','Temperature difference half-width (K)',0,200,.1],['rho','Population correlation',-1,1,.1],['seed','Random seed',0,4294967295,1],['samples','Samples',100,10000,100]]],
+    ['Abstract transient network',[['C','Thermal capacitance (J/K)',.1,100000,.1],['G','Boundary conductance (W/K)',0,10000,.1],['initial','Initial temperature (°C)',-100,200,.1],['ambient','Boundary temperature (°C)',-100,200,.1],['power','Signed abstract heat rate (W)',-1000,1000,.1],['horizon','Duration (s)',.01,100000,.1],['steps','Implicit time steps',10,2500,1],['phaseEnergy','Idealized latent storage (J)',0,1e6,1],['phaseTemp','Idealized phase temperature (°C)',-100,200,.1]]]
+  ];
+  for(const [name,rows] of fields){
+    const fs=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=name;fs.append(legend);
+    for(const [key,label,min,max,step] of rows){
+      const l=document.createElement('label');l.textContent=label;
+      const input=document.createElement(key==='property'?'select':'input');input.id='field-'+key;input.name=key;
+      if(key==='property'){for(const s of M.specs){const op=document.createElement('option');op.value=s[0];op.textContent=s[1];input.append(op);}}
+      else{input.type='number';input.min=min;input.max=max;input.step='any';input.required=true;input.inputMode='decimal';}
+      input.value=M.defaults[key];l.append(input);fs.append(l);
+    }
+    $('fields').append(fs);
+  }
+  function getConfig(){return Object.fromEntries(Object.keys(M.defaults).map(k=>{const el=$('field-'+k);return [k,k==='property'?el.value:el.valueAsNumber];}));}
+  function setConfig(c){for(const k of Object.keys(M.defaults))$('field-'+k).value=c[k];}
+  function table(id,headers,rows){const t=$(id);t.replaceChildren();const h=t.createTHead().insertRow();for(const x of headers){const th=document.createElement('th');th.scope='col';th.textContent=x;h.append(th);}const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const val of row){const td=tr.insertCell();td.textContent=typeof val==='number'||val===null?fmt(val):String(val);}}}
+  const palette=['#64d8cb','#f3be6b','#a1adff','#e88fc2'];
+  function chart(id,series,xLabel,yLabel){
+    const svg=$(id),NS='http://www.w3.org/2000/svg';svg.replaceChildren();
+    const W=640,H=250,L=74,R=22,T=26,B=46;
+    const all=series.flatMap(s=>s.points).filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));if(!all.length)return;
+    let xmin=Math.min(...all.map(p=>p[0])),xmax=Math.max(...all.map(p=>p[0])),ymin=Math.min(...all.map(p=>p[1])),ymax=Math.max(...all.map(p=>p[1]));
+    if(xmin===xmax){xmin-=1;xmax+=1;}if(ymin===ymax){const d=Math.max(Math.abs(ymin)*.05,1);ymin-=d;ymax+=d;}
+    const pad=(ymax-ymin)*.06;ymin-=pad;ymax+=pad;
+    const X=x=>L+(W-L-R)*(x-xmin)/(xmax-xmin),Y=y=>H-B-(H-B-T)*(y-ymin)/(ymax-ymin);
+    function node(tag,attrs,text){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!==undefined)n.textContent=text;svg.append(n);return n;}
+    for(let i=0;i<=4;i++){
+      const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;
+      node('line',{x1:L,x2:W-R,y1:Y(y),y2:Y(y),stroke:'#344554'});
+      node('text',{x:L-7,y:Y(y)+4,'text-anchor':'end',fill:'#c0ccd6','font-size':10},fmt(y));
+      node('text',{x:X(x),y:H-B+17,'text-anchor':'middle',fill:'#c0ccd6','font-size':10},fmt(x));
+    }
+    series.forEach((s,i)=>{const p=s.points.filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]));const color=palette[i%palette.length];if(s.scatter){for(const a of p)node('circle',{cx:X(a[0]),cy:Y(a[1]),r:2,fill:color,opacity:.48});}else node('polyline',{points:p.map(a=>X(a[0])+','+Y(a[1])).join(' '),fill:'none',stroke:color,'stroke-width':2,'stroke-dasharray':s.dash?'6 4':'none'});node('text',{x:L+8,y:12+i*12,fill:color,'font-size':11},s.name);});
+    node('text',{x:W-R,y:H-5,'text-anchor':'end',fill:'#c0ccd6','font-size':11},xLabel);
+    node('text',{x:4,y:12,fill:'#c0ccd6','font-size':10},yLabel);
+  }
+  let current=null,dirty=true;
+  function invalidate(){dirty=true;current=null;for(const b of ['report','csv','save'])$(b).disabled=true;$('status').textContent='Inputs changed — run analysis to refresh. Previous results cleared.';for(const id of ['properties','steady','uncertainty','transient','friction'])$(id).replaceChildren();for(const id of ['propertyPlot','sweepPlot','scatterPlot','transientPlot','energyPlot'])$(id).replaceChildren();}
+  function draw(c){
+    invalidate();
+    try{
+      const e=M.evaluate(c);current=e;dirty=false;const audit=M.interpolationAudit();
+      table('properties',['Property','Value (SI)','Unit','Source','Sampled interpolation discrepancy'],M.specs.map(s=>[s[1],e.properties[s[0]],s[2],s[5],audit[s[0]]?fmt(audit[s[0]].maxAbsRelative*100)+'% max at 4 withheld points':'Not quantified']));
+      const spec=M.specs.find(s=>s[0]===c.property),pts=Array.from({length:81},(_,i)=>[20+i,M.properties(20+i)[c.property]]);
+      chart('propertyPlot',[{name:spec[1],points:pts}],'temperature (°C)',spec[2]);
+      const n=e.network,l=e.latent;
+      table('steady',['Quantity','Value','Unit'],[['Series resistance',n.R,'K/W'],['Conductance',n.G,'W/K'],['Linear heat rate',n.q,'W'],['Alternative toy heat rate',n.alternative,'W'],['Model-form difference',n.disagreement,'W'],['Temperature balance residual',n.balance,'K'],['Ideal latent-only signed mass flow',l.massRate,'kg/s'],['Counterflow mass balance',l.netMassRate,'kg/s'],['Latent energy residual',l.energyResidual,'W']]);
+      const xs=Array.from({length:81},(_,i)=>-200+i*5);
+      chart('sweepPlot',[{name:'Linear',points:xs.map(x=>[x,M.circuit({...c,deltaT:x}).q])},{name:'Illustrative saturating response',points:xs.map(x=>[x,M.circuit({...c,deltaT:x}).alternative]),dash:true}],'temperature difference (K)','W');
+      table('friction',['Reynolds number','Regime','Darcy f','Scaled loss f Re²'],[[c.re,e.friction.status,e.friction.f,e.friction.scaledLoss]]);
+      const u=e.uncertainty;
+      table('uncertainty',['Quantity','Value'],[['Nominal (W)',u.nominal],['Conservative interval minimum (W)',u.min],['Conservative interval maximum (W)',u.max],['5th percentile (W)',u.p05],['Median (W)',u.median],['95th percentile (W)',u.p95],['Sample mean (W)',u.mean],['Analytical mean (W)',u.expectedMean],['Realized input correlation',u.empiricalCorrelation],['Local ∂Q/∂G (K)',u.derivativeG],['Local ∂Q/∂ΔT (W/K)',u.derivativeDeltaT]]);
+      chart('scatterPlot',[{name:'Sampled conductance and ΔT',scatter:true,points:u.draws.filter((_,i)=>i%Math.ceil(u.draws.length/1000)===0).map(x=>[x.G,x.dT])}],'conductance (W/K)','K');
+      const tr=e.transient;
+      table('transient',['Quantity','Value'],[['Final temperature (°C)',tr.last.temperature],['Analytical final temperature (°C)',tr.last.analytic],['Absolute analytical error (K)',tr.analyticError],['Step-halving final-temperature difference (K)',e.refinementDelta],['Maximum energy residual (J)',tr.maxBalance],['Input energy (J)',tr.last.inputEnergy],['Boundary loss (J)',tr.last.lossEnergy],['Stored energy change (J)',tr.last.stored],['Final idealized phase fraction',tr.last.phaseFraction]]);
+      chart('transientPlot',[{name:'Implicit Euler',points:tr.rows.map(x=>[x.t,x.temperature])},...(tr.last.analytic===null?[]:[{name:'Analytical',dash:true,points:tr.rows.map(x=>[x.t,x.analytic])}])],'time (s)','°C');
+      chart('energyPlot',[{name:'Input',points:tr.rows.map(x=>[x.t,x.inputEnergy])},{name:'Boundary loss',points:tr.rows.map(x=>[x.t,x.lossEnergy])},{name:'Stored',points:tr.rows.map(x=>[x.t,x.stored])}],'time (s)','J');
+      $('status').textContent='Computed • experimental models only; no device or safety assessment.';
+      for(const b of ['report','csv','save'])$(b).disabled=false;
+    }catch(err){$('status').textContent='Unavailable: '+err.message;}
+  }
+  function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  $('analysisForm').addEventListener('submit',e=>{e.preventDefault();draw(getConfig());});
+  $('fields').addEventListener('input',invalidate);$('fields').addEventListener('change',invalidate);
+  $('reset').addEventListener('click',()=>{setConfig(M.defaults);draw(getConfig());});
+  $('save').addEventListener('click',()=>{if(!dirty)download('thermal-workbench-config.json',JSON.stringify({schema:M.version,config:current.config},null,2),'application/json');});
+  $('report').addEventListener('click',()=>{if(!dirty)download('thermal-workbench-report.json',JSON.stringify({schema:M.version,classification:'educational, not physical validation or certification',sources:M.sources,interpolationAudit:M.interpolationAudit(),correlationUncertainty:'Not quantified; sampled errors are not confidence bounds.',unsupported:['sonic limit','capillary wick sizing','flooding','mechanical approval','volatile-fluid device design'],...current},null,2),'application/json');});
+  $('csv').addEventListener('click',()=>{if(dirty)return;const rows=current.transient.rows;const keys=Object.keys(rows[0]);download('thermal-transient.csv',[keys.join(','),...rows.map(row=>keys.map(k=>row[k]??'').join(','))].join('\n'),'text/csv');});
+  $('load').addEventListener('change',async()=>{const el=$('load'),file=el.files[0];if(!file)return;invalidate();try{if(file.size>50000)throw Error('File exceeds 50 kB');const p=JSON.parse(await file.text());if(p.schema!==M.version)throw Error('Unsupported configuration schema');M.evaluate(p.config);setConfig(p.config);draw(getConfig());}catch(err){$('status').textContent='Import refused: '+err.message;}finally{el.value='';}});
+  function showTests(){const tests=M.tests();table('testTable',['Benchmark','Result','Detail'],tests.map(x=>[x.name,x.pass?'PASS':'FAIL',x.detail??'']));$('testStatus').textContent=tests.filter(x=>x.pass).length+' / '+tests.length+' numerical assertions passed (same implementation, not independent physical validation).';}
+  $('runTests').addEventListener('click',showTests);
+  $('equationLedger').textContent='Properties: NISTIR 5078 Table 1 (p, densities, hfg); ASHRAE 2025 Ch. 1 Tables 3 and 6 (cp, viscosity, conductivity); IAPWS R1-76(2014) surface tension. Absolute pressure. Log-linear interpolation: p, vapour density, viscosities. Linear interpolation: remaining tabulated properties. Domain 20–100 °C. Four withheld points are sampled numerical discrepancies, not error bounds. Correlation and measurement uncertainties are unquantified.\n\nCircuit: R = Rh + Ra + Rc, G = 1/R, Q = G ΔT. Toy alternative Q/(1+|ΔT|/scale), not a physical heat-pipe correlation. Signed latent-only mass flow Q/hfg; no spatial transport prediction. Darcy f = 64/Re for 1≤Re≤2000; Blasius f=0.3164 Re⁻¹/⁴ for 4000≤Re≤100000, smooth single-phase idealization only; transition unavailable. Zero flow has no defined f.\n\nUncertainty: bounded uniform marginals, mixture copula with population Pearson ρ, seeded sampling; reported quantiles are conditional model outcomes, not confidence or safety limits. Corner interval is conservative even under correlated sampling.\n\nTransient: dH/dt = P − G(T(H) − Tamb); implicit Euler, idealized constant capacitance, optional isothermal latent storage; signed energy conservation. E=0 analytical reference uses exponential relaxation. At initial phase temperature, phase fraction starts at zero. Step-halving difference is not a certified error bound.';
+  for(const [k,url] of Object.entries(M.sources)){const a=document.createElement('a');a.href=url;a.textContent=k+' reference';a.rel='noopener noreferrer';a.target='_blank';$('sources').append(a,document.createTextNode(' · '));}
+  window.ThermoWorkbench=M;draw(M.defaults);showTests();
+})(globalThis.ThermoCore);</script></body></html>
