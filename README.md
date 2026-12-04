@@ -1,3 +1,11 @@
+# ThermoPipeParameter — experimental thermal workbench
+
+**Draft/HOLD.** Start with [`thermopipe_thermal_workbench.html`](thermopipe_thermal_workbench.html), the self-contained water-property and abstract thermal-network laboratory. Read [the scientific model and source ledger](docs/THERMAL_WORKBENCH_002.md) before interpreting any result. No fabrication sizing, working-fluid charging, operating envelope, pressure-vessel assessment, or physical safety assurance is provided by the successor.
+
+## Historical README (preserved below for comparison only)
+
+The original suite and the following historical description remain archival references. The legacy sizing suggestions and volatile-fluid recommendations are unqualified, and must not be used as physical construction or operation instructions.
+
 # ThermoPipe Parameter Suite
 
 A standalone, offline web application for estimating and exploring practical design parameters for copper heat pipes and gravity thermosyphons using **n-pentane** or **n-hexane** as the working fluid.

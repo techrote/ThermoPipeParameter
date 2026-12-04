@@ -1,0 +1,561 @@
+{
+  "source": "290c47080f5500ce6d8dcf252754acc64547308f",
+  "execution": "JavaScript authoring isolate, direct call to embedded model factory; no browser, no independent backend",
+  "tests": [
+    {
+      "name": "All nine source knots: pressure",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: pressure",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: pressure",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: rhoL",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: rhoL",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: rhoL",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: rhoV",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: rhoV",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: rhoV",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: hfg",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: hfg",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: hfg",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: muL",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: muL",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: muL",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: muV",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: muV",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: muV",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: kL",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: kL",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: kL",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: kV",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: kV",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: kV",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: cpL",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: cpL",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: cpL",
+      "pass": true
+    },
+    {
+      "name": "All nine source knots: cpV",
+      "pass": true
+    },
+    {
+      "name": "Four withheld points < 1%: cpV",
+      "pass": true
+    },
+    {
+      "name": "Continuity at 60 °C: cpV",
+      "pass": true
+    },
+    {
+      "name": "Kelvin conversion",
+      "pass": true
+    },
+    {
+      "name": "IAPWS surface tension 20 °C rounded reference",
+      "pass": true
+    },
+    {
+      "name": "IAPWS surface tension 100 °C rounded reference",
+      "pass": true
+    },
+    {
+      "name": "Saturation pressure strictly increasing",
+      "pass": true
+    },
+    {
+      "name": "Property outside low bound",
+      "pass": true
+    },
+    {
+      "name": "Property outside high bound",
+      "pass": true
+    },
+    {
+      "name": "Property NaN/Infinity/string refused",
+      "pass": true
+    },
+    {
+      "name": "Series circuit exact benchmark",
+      "pass": true
+    },
+    {
+      "name": "Zero heat flow and negative sign",
+      "pass": true
+    },
+    {
+      "name": "Nonpositive thermal resistance refused",
+      "pass": true
+    },
+    {
+      "name": "Latent energy and counterflow mass identity",
+      "pass": true
+    },
+    {
+      "name": "Zero latent flow",
+      "pass": true
+    },
+    {
+      "name": "Zero flow avoids singular friction factor",
+      "pass": true
+    },
+    {
+      "name": "Laminar analytical friction factor",
+      "pass": true
+    },
+    {
+      "name": "Transition refuses numerical friction factor",
+      "pass": true
+    },
+    {
+      "name": "Turbulent range refusal",
+      "pass": true
+    },
+    {
+      "name": "Absolute versus gauge loading signs",
+      "pass": true
+    },
+    {
+      "name": "Seeded reproducibility",
+      "pass": true
+    },
+    {
+      "name": "Independent seeds change sequence",
+      "pass": true
+    },
+    {
+      "name": "All draws within interval",
+      "pass": true
+    },
+    {
+      "name": "Quantile order",
+      "pass": true
+    },
+    {
+      "name": "Perfect positive/negative correlation",
+      "pass": true
+    },
+    {
+      "name": "Correlated uniform mean matches analytical expectation within sampling tolerance",
+      "pass": true
+    },
+    {
+      "name": "Zero uncertainty exact degeneracy",
+      "pass": true
+    },
+    {
+      "name": "Out-of-domain uncertainty rejected",
+      "pass": true
+    },
+    {
+      "name": "Adiabatic analytical energy ramp",
+      "pass": true
+    },
+    {
+      "name": "One-node analytical reference",
+      "pass": true
+    },
+    {
+      "name": "First-order temporal refinement",
+      "pass": true
+    },
+    {
+      "name": "Transient energy balance",
+      "pass": true
+    },
+    {
+      "name": "Phase plateau and phase-energy closure",
+      "pass": true
+    },
+    {
+      "name": "Cooling through latent plateau",
+      "pass": true
+    },
+    {
+      "name": "Zero-input equilibrium",
+      "pass": true
+    },
+    {
+      "name": "Invalid transient steps and temperature domain",
+      "pass": true
+    },
+    {
+      "name": "Strict configuration round trip",
+      "pass": true
+    },
+    {
+      "name": "Unknown field, null, nonfinite, wrong type refused",
+      "pass": true
+    }
+  ],
+  "interpolationAudit": {
+    "pressure": {
+      "maxAbsRelative": 0.005651714953270411,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 3169.8999999999996,
+          "prediction": 3151.9846287696278,
+          "relativeError": -0.005651714953270411
+        },
+        {
+          "temperatureC": 45,
+          "reference": 9595,
+          "prediction": 9550.826393564068,
+          "relativeError": -0.004603815157470768
+        },
+        {
+          "temperatureC": 65,
+          "reference": 25042,
+          "prediction": 24946.6459869859,
+          "relativeError": -0.00380776347792113
+        },
+        {
+          "temperatureC": 85,
+          "reference": 57867,
+          "prediction": 57685.43445272818,
+          "relativeError": -0.0031376353927423375
+        }
+      ]
+    },
+    "rhoL": {
+      "maxAbsRelative": 0.00011534603811435215,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 997,
+          "prediction": 996.885,
+          "relativeError": -0.00011534603811435215
+        },
+        {
+          "temperatureC": 45,
+          "reference": 990.17,
+          "prediction": 990.0899999999999,
+          "relativeError": -0.00008079420705539547
+        },
+        {
+          "temperatureC": 65,
+          "reference": 980.52,
+          "prediction": 980.4449999999999,
+          "relativeError": -0.00007649002570069501
+        },
+        {
+          "temperatureC": 85,
+          "reference": 968.59,
+          "prediction": 968.535,
+          "relativeError": -0.00005678357199647287
+        }
+      ]
+    },
+    "rhoV": {
+      "maxAbsRelative": 0.005508885238690958,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 0.023075,
+          "prediction": 0.022947882473117204,
+          "relativeError": -0.005508885238690958
+        },
+        {
+          "temperatureC": 45,
+          "reference": 0.065565,
+          "prediction": 0.06527341399068996,
+          "relativeError": -0.004447281465874099
+        },
+        {
+          "temperatureC": 65,
+          "reference": 0.16146,
+          "prediction": 0.16087642742179478,
+          "relativeError": -0.003614347691101266
+        },
+        {
+          "temperatureC": 85,
+          "reference": 0.35388,
+          "prediction": 0.35282674643513073,
+          "relativeError": -0.0029763014718809733
+        }
+      ]
+    },
+    "hfg": {
+      "maxAbsRelative": 0.000021783644839454536,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 2441700,
+          "prediction": 2441650,
+          "relativeError": -0.000020477536142851294
+        },
+        {
+          "temperatureC": 45,
+          "reference": 2394000,
+          "prediction": 2393950,
+          "relativeError": -0.000020885547201336676
+        },
+        {
+          "temperatureC": 65,
+          "reference": 2345400,
+          "prediction": 2345350,
+          "relativeError": -0.000021318325232369744
+        },
+        {
+          "temperatureC": 85,
+          "reference": 2295300,
+          "prediction": 2295250,
+          "relativeError": -0.000021783644839454536
+        }
+      ]
+    },
+    "muL": {
+      "maxAbsRelative": 0.004216838212357138,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 0.00089,
+          "prediction": 0.0008937529860089978,
+          "relativeError": 0.004216838212357138
+        },
+        {
+          "temperatureC": 45,
+          "reference": 0.0005958,
+          "prediction": 0.0005972441293139682,
+          "relativeError": 0.0024238491338842683
+        },
+        {
+          "temperatureC": 65,
+          "reference": 0.00043289999999999995,
+          "prediction": 0.0004336254143843506,
+          "relativeError": 0.0016757089035589032
+        },
+        {
+          "temperatureC": 85,
+          "reference": 0.0003331,
+          "prediction": 0.00033350682151944054,
+          "relativeError": 0.001221319481958943
+        }
+      ]
+    },
+    "muV": {
+      "maxAbsRelative": 0.00031535799657730565,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 0.000009701,
+          "prediction": 0.000009700713375829637,
+          "relativeError": -0.000029545837579971854
+        },
+        {
+          "temperatureC": 45,
+          "reference": 0.00001035,
+          "prediction": 0.00001034860377055765,
+          "relativeError": -0.00013490139539602448
+        },
+        {
+          "temperatureC": 65,
+          "reference": 0.00001102,
+          "prediction": 0.000011018688669710202,
+          "relativeError": -0.00011899548909234264
+        },
+        {
+          "temperatureC": 85,
+          "reference": 0.00001171,
+          "prediction": 0.00001171369284213992,
+          "relativeError": 0.00031535799657730565
+        }
+      ]
+    },
+    "kL": {
+      "maxAbsRelative": 0.0005770816158286437,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 0.6065,
+          "prediction": 0.60615,
+          "relativeError": -0.0005770816158286437
+        },
+        {
+          "temperatureC": 45,
+          "reference": 0.6347,
+          "prediction": 0.6345000000000001,
+          "relativeError": -0.0003151095005514069
+        },
+        {
+          "temperatureC": 65,
+          "reference": 0.6556000000000001,
+          "prediction": 0.65535,
+          "relativeError": -0.0003813300793167838
+        },
+        {
+          "temperatureC": 85,
+          "reference": 0.6701,
+          "prediction": 0.6698999999999999,
+          "relativeError": -0.00029846291598282197
+        }
+      ]
+    },
+    "kV": {
+      "maxAbsRelative": 0.0005425935973955286,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 0.01843,
+          "prediction": 0.018439999999999998,
+          "relativeError": 0.0005425935973955286
+        },
+        {
+          "temperatureC": 45,
+          "reference": 0.01988,
+          "prediction": 0.019885000000000003,
+          "relativeError": 0.0002515090543262073
+        },
+        {
+          "temperatureC": 65,
+          "reference": 0.02145,
+          "prediction": 0.02145,
+          "relativeError": 0
+        },
+        {
+          "temperatureC": 85,
+          "reference": 0.02316,
+          "prediction": 0.023170000000000003,
+          "relativeError": 0.0004317789291883878
+        }
+      ]
+    },
+    "cpL": {
+      "maxAbsRelative": 0.00011955430156398774,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 4182.2,
+          "prediction": 4182.700000000001,
+          "relativeError": 0.00011955430156398774
+        },
+        {
+          "temperatureC": 45,
+          "reference": 4179,
+          "prediction": 4179.299999999999,
+          "relativeError": 0.00007178750897326452
+        },
+        {
+          "temperatureC": 65,
+          "reference": 4185.3,
+          "prediction": 4185.55,
+          "relativeError": 0.00005973287458485652
+        },
+        {
+          "temperatureC": 85,
+          "reference": 4200.1,
+          "prediction": 4200.35,
+          "relativeError": 0.00005952239232399228
+        }
+      ]
+    },
+    "cpV": {
+      "maxAbsRelative": 0.00034550839091819984,
+      "errors": [
+        {
+          "temperatureC": 25,
+          "reference": 1911.6,
+          "prediction": 1911.85,
+          "relativeError": 0.00013078049801213643
+        },
+        {
+          "temperatureC": 45,
+          "reference": 1940,
+          "prediction": 1940.1999999999998,
+          "relativeError": 0.00010309278350506087
+        },
+        {
+          "temperatureC": 65,
+          "reference": 1976.3999999999999,
+          "prediction": 1976.85,
+          "relativeError": 0.00022768670309656217
+        },
+        {
+          "temperatureC": 85,
+          "reference": 2025.9999999999998,
+          "prediction": 2026.7,
+          "relativeError": 0.00034550839091819984
+        }
+      ]
+    }
+  },
+  "defaultAnalyticError": 0.024927252631073316,
+  "defaultRefinementDelta": 0.01247194946532204,
+  "defaultMaxEnergyResidual": 3.728928277269006e-11
+}
